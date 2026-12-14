@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "terminy-leczenia-nfz": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/index.js", "--stdio"]
+    }
+  }
+}

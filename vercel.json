@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build && node -e \"const fs=require('node:fs');fs.mkdirSync('.vercel-static',{recursive:true});fs.writeFileSync('.vercel-static/.keep','')\"",
+  "outputDirectory": ".vercel-static",
+  "build": {
+    "env": {
+      "NODEJS_HELPERS": "0"
+    }
+  },
+  "env": {
+    "NODEJS_HELPERS": "0"
+  },
+  "functions": {
+    "api/server.ts": {
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "^/mcp$",
+      "continue": true,
+      "transforms": [{ "type": "request.path", "op": "set", "args": "/mcp" }]
+    },
+    {
+      "src": "^/health$",
+      "continue": true,
+      "transforms": [{ "type": "request.path", "op": "set", "args": "/health" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/server" },
+    { "source": "/health", "destination": "/api/server" }
+  ]
+}
