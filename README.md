@@ -71,5 +71,3 @@ Nie należy zapisywać pełnych zapytań i odpowiedzi, gdyż świadczenie i woje
 ## Testy
 
 `npm test` uruchamia testy domenowe ze sztucznymi odpowiedziami źródeł oraz integracyjne testy klienta MCP przez HTTP i stdio. Testy nie wymagają połączenia z NFZ ani CeZ. `npm run typecheck` sprawdza typy, a `npm audit` — znane podatności zależności.
-
-Dokumentacja protokołu: https://modelcontextprotocol.io/; SDK: https://github.com/modelcontextprotocol/typescript-sdk.
