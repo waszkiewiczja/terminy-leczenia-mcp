@@ -1,0 +1,60 @@
+{
+  "identifier": "waszkiewiczja-terminy-leczenia-mcp",
+  "name": "NFZ Treatment Waiting Times",
+  "version": "1.0.0",
+  "description": "Search waiting-time information for NFZ-covered healthcare services in Poland, with selected CeZ services. Data may be incomplete or outdated; confirm availability with the facility.",
+  "homepage": "https://terminy-leczenia-nfz.pl/",
+  "cloudEndpoint": "https://terminy-leczenia-mcp.vercel.app/mcp",
+  "tags": ["healthcare", "poland", "nfz", "waiting-times"],
+  "tools": [
+    {
+      "name": "list_provinces",
+      "description": "Zwraca 16 województw i ich kody NFZ; kod lub nazwy można użyć w search_queues.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_services",
+      "description": "Wyszukuje w katalogu świadczenia według fragmentu nazwy. Maksymalnie 50 pozycji. Użyj dokładnej nazwy wyniku w search_queues, aby prawidłowo wybrać źródło NFZ lub CeZ.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Fragment nazwy świadczenia, np. kardiolog"
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_queues",
+      "description": "Wyszukuje terminy dla jednego świadczenia i województwa, tylko dla przypadku stabilnego. Pobiera maksymalnie pierwszą stronę każdego źródła; pola partial i sources informują o kolejnych stronach i błędach. Nie gwarantuje najwcześniejszego terminu spośród wszystkich stron. Potwierdź dostępność w placówce.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Najlepiej dokładna nazwa z search_services"
+          },
+          "province": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Nazwa województwa lub dwucyfrowy kod NFZ z list_provinces"
+          }
+        },
+        "required": ["service", "province"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
