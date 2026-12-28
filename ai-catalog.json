@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Terminy Leczenia NFZ",
+    "identifier": "https://github.com/waszkiewiczja"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:terminy-leczenia-mcp.vercel.app:terminy-leczenia:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://raw.githubusercontent.com/waszkiewiczja/terminy-leczenia-mcp/dev/server-card.json",
+      "displayName": "NFZ Treatment Waiting Times",
+      "version": "1.0.0",
+      "tags": ["healthcare", "poland", "nfz", "waiting-times"]
+    }
+  ]
+}
