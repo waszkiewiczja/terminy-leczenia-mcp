@@ -10,6 +10,10 @@
       "type": "application/mcp-server-card+json",
       "url": "https://raw.githubusercontent.com/waszkiewiczja/terminy-leczenia-mcp/dev/server-card.json",
       "displayName": "NFZ Treatment Waiting Times",
+      "publisher": {
+        "identifier": "https://terminy-leczenia-nfz.pl/",
+        "displayName": "Terminy Leczenia NFZ"
+      },
       "version": "1.0.0",
       "tags": ["healthcare", "poland", "nfz", "waiting-times"]
     }
