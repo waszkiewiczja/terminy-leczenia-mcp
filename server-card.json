@@ -3,7 +3,7 @@
   "name": "io.github.waszkiewiczja/terminy-leczenia-mcp",
   "title": "NFZ Treatment Waiting Times",
   "description": "Search NFZ and selected CeZ healthcare waiting times in Poland.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://terminy-leczenia-nfz.pl/",
   "repository": {
     "url": "https://github.com/waszkiewiczja/terminy-leczenia-mcp",
